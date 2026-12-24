@@ -1,8 +1,8 @@
 # Campus Event Registration System
 # 🚀 Live Deployment Links
 
-- **Frontend (React):** [Add Frontend Deployment Link](YOUR_FRONTEND_DEPLOYMENT_URL)
-- **Backend (Express API):** [Add Backend Deployment Link](YOUR_BACKEND_DEPLOYMENT_URL)
+- **Frontend (React):** https://fsd3-mt2-2-ijyp.onrender.com
+- **Backend (Express API):** https://fsd3-mt2-1-487b.onrender.com
 
 ---
 
