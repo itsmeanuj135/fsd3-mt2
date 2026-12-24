@@ -1,107 +1,179 @@
 # Campus Event Registration System
+# 🚀 Live Deployment Links
 
-Full Stack Development MT2 practical project.
+- **Frontend (React):** [Add Frontend Deployment Link](YOUR_FRONTEND_DEPLOYMENT_URL)
+- **Backend (Express API):** [Add Backend Deployment Link](YOUR_BACKEND_DEPLOYMENT_URL)
 
-## Tech stack
-- React + Vite
-- Node.js + Express
-- MongoDB + Mongoose
-- Fetch API
+---
 
-## Folder structure
-- `frontend/` React application
-- `backend/` Express API
-- `.env.example` files contain placeholders only
 
-## 1. Requirements
-Install Node.js and create a MongoDB database (local MongoDB or MongoDB Atlas).
+## Project Overview
+The Campus Event Registration System is a full-stack web application developed to manage campus events and student registrations. It allows administrators to add, view, and delete events, while students can register for available events.
 
-## 2. Backend setup
+## Technology Stack
+- **Frontend:** React.js (Vite)
+- **Backend:** Node.js
+- **Framework:** Express.js
+- **Database:** MongoDB
+- **ODM:** Mongoose
+- **API:** REST API using Fetch API
+
+## Features
+
+### 1. Dashboard
+- Display total number of events.
+- Display total number of student registrations.
+
+### 2. Event Management
+- Add new campus events.
+- View all available events.
+- Delete existing events.
+- Event categories include Workshop, Seminar, Hackathon, and Competition.
+
+### 3. Student Registration
+- Register students for available events.
+- Select an event from the event list.
+- Validate all required fields.
+- Prevent duplicate registration for the same event.
+
+### 4. View Registrations
+- Display all registered students.
+- Show student name, roll number, email, and department.
+- Display the event selected by each student.
+
+## Project Folder Structure
+
+```text
+fsd3-mt2/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── EventForm.jsx
+│   │   │   ├── EventList.jsx
+│   │   │   └── RegistrationForm.jsx
+│   │   ├── pages/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Events.jsx
+│   │   │   └── Registrations.jsx
+│   │   ├── services/
+│   │   │   ├── event.service.js
+│   │   │   └── registration.service.js
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── .env.example
+│
+├── backend/
+│   ├── config/
+│   │   └── db.js
+│   ├── models/
+│   │   ├── Event.js
+│   │   └── Registration.js
+│   ├── controllers/
+│   │   ├── event.controller.js
+│   │   └── registration.controller.js
+│   ├── routes/
+│   │   ├── event.routes.js
+│   │   └── registration.routes.js
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
+│
+└── README.md
+```
+
+## Installation and Setup
+
+### Step 1: Clone Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd fsd3-mt2
+```
+
+### Step 2: Backend Setup
+
 ```bash
 cd backend
 npm install
 ```
-Copy `.env.example` to `.env` and set your MongoDB connection string:
+
+Create a `.env` file inside the backend folder:
+
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/CampusEventDB
 ```
+
 Start backend:
+
 ```bash
 npm run dev
 ```
-API base URL: `http://localhost:5000/api`
 
-## 3. Frontend setup
+### Step 3: Frontend Setup
+
 Open another terminal:
+
 ```bash
 cd frontend
 npm install
 ```
-Copy `frontend/.env.example` to `frontend/.env`.
+
+Create a `.env` file inside the frontend folder:
+
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
+
 Start frontend:
+
 ```bash
 npm run dev
 ```
-Open the Vite URL shown in the terminal (usually http://localhost:5173).
 
-## 4. API endpoints
+Open the application at:
 
-| Method | Endpoint | Purpose |
+http://localhost:5173
+
+## REST API Endpoints
+
+### Event APIs
+
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/events` | Create event |
-| GET | `/api/events` | List events |
-| DELETE | `/api/events/:id` | Delete event |
-| POST | `/api/registrations` | Register student |
-| GET | `/api/registrations` | List registrations |
+| POST | /api/events | Add new event |
+| GET | /api/events | Get all events |
+| DELETE | /api/events/:id | Delete event |
 
-## 5. Example event JSON
-```json
-{
-  "title": "Tech Workshop",
-  "description": "Hands-on technology workshop",
-  "category": "Workshop",
-  "venue": "Auditorium",
-  "eventDate": "2027-01-15",
-  "maxParticipants": 100
-}
-```
+### Student Registration APIs
 
-## 6. Example registration JSON
-```json
-{
-  "studentName": "Anuj Pratap Singh",
-  "rollNumber": "2500320100245",
-  "email": "student@example.com",
-  "department": "CSE",
-  "eventId": "PASTE_EVENT_ID_HERE"
-}
-```
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/registrations | Register student |
+| GET | /api/registrations | Get all registrations |
 
-## 7. GitHub submission
-From the project root:
-```bash
-git init
-git add .
-git commit -m "Campus Event Registration System"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/fsd3-mt2.git
-git push -u origin main
-```
-Do not commit `.env`, `node_modules`, or credentials.
+## Database
 
-## 8. Render deployment (overview)
-- Push the repository to GitHub.
-- Create a Render Web Service using the repository.
-- Set Root Directory to `backend`.
-- Build command: `npm install`
-- Start command: `npm start`
-- Add `MONGO_URI` and `PORT` environment variables in Render.
-- Deploy frontend separately as a Static Site with root directory `frontend`, build command `npm install && npm run build`, publish directory `dist`.
-- Set frontend environment variable `VITE_API_URL` to the deployed backend URL plus `/api`, then redeploy the frontend.
-- Configure the backend CORS origin to your deployed frontend URL if you restrict CORS.
+Database Name: **CampusEventDB**
 
-The backend below uses permissive CORS for a simple practical demo. For production, restrict allowed origins.
+Collections:
+- events
+- registrations
+
+Both collections use Mongoose schemas with timestamps enabled.
+
+## Student Details
+
+- **Name:** Anuj Pratap Singh
+- **Roll Number:** 2500320100245
+- **Department:** Computer Science and Engineering
+- **Section:** CSE 14
+
+## Conclusion
+
+The Campus Event Registration System provides an efficient platform for managing campus events and student registrations. It integrates React.js, Node.js, Express.js, and MongoDB to provide a complete full-stack web application.
